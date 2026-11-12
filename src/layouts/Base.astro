@@ -1,0 +1,36 @@
+---
+// Every page's frame: the fonts, the header over the pictures, and the footer.
+import SiteFooter from "../components/SiteFooter.astro";
+import SiteHeader from "../components/SiteHeader.astro";
+import { getSite } from "../lib/content.ts";
+import "../styles/global.css";
+
+interface Props {
+	title?: string;
+	description?: string;
+}
+
+const site = await getSite();
+const { title, description = site.description } = Astro.props;
+const fullTitle = title ? `${title} — ${site.name}` : `${site.name} — architecture`;
+---
+
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title>{fullTitle}</title>
+		<meta name="description" content={description} />
+		<link rel="icon" href="/brand/piny-studio-mark.png" type="image/png" />
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+		<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300..600&family=Gloock&display=swap" />
+	</head>
+	<body>
+		<SiteHeader name={site.name} />
+		<main>
+			<slot />
+		</main>
+		<SiteFooter />
+	</body>
+</html>

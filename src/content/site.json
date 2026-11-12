@@ -1,0 +1,56 @@
+{
+  "plinth": {
+    "name": "Plinth",
+    "description": "Sample content: Plinth is a made-up studio of nine architects, the sample of a Piny template.",
+    "statement": {
+      "start": "Plinth is a studio of nine architects. We make ",
+      "soft": "libraries, homes and small public places",
+      "end": " that are quiet to stand in and cheap to keep."
+    },
+    "studio": {
+      "label": "Studio",
+      "heading": "Fewer materials, more light, and buildings that age well.",
+      "text": "We work from one room above a bakery, on a few projects at a time. Every building starts with a model you can hold and a day spent on its site.",
+      "facts": [
+        { "term": "Founded", "detail": "2012, Northport" },
+        { "term": "People", "detail": "Nine architects, two model makers" },
+        { "term": "Awards", "detail": "RIBA Regional 2024, 2025" }
+      ],
+      "photo": {
+        "src": "https://images.unsplash.com/photo-1768836180164-070b4c1a8f94",
+        "alt": "A dining room in warm natural light",
+        "photographer": "insung yoon",
+        "page": "https://unsplash.com/photos/modern-dining-room-with-warm-natural-light-raTBX-Mo4x8"
+      }
+    },
+    "work": {
+      "label": "Index · Five projects",
+      "heading": "Work",
+      "photo": {
+        "src": "https://images.unsplash.com/photo-1787228164960-2f08d4419f9d",
+        "alt": "Curved concrete walls framing a garden",
+        "photographer": "Mattia Revelant",
+        "page": "https://unsplash.com/photos/curved-concrete-walls-in-park-wWFy4g4iOHs"
+      }
+    },
+    "notFound": {
+      "label": "404 · Not found",
+      "heading": "There is no page here",
+      "link": "Back to the work",
+      "photo": {
+        "src": "https://images.unsplash.com/photo-1546414701-81cc6963c67f",
+        "alt": "A grey concrete building",
+        "photographer": "Simone Hutsch",
+        "page": "https://unsplash.com/photos/landscape-photography-of-gray-concrete-building-XK0faa4_mCQ"
+      }
+    },
+    "contact": {
+      "address": "4 Mill Lane, Northport",
+      "email": "studio@plinth.example"
+    },
+    "footer": {
+      "note": "Plinth is a template's sample studio.",
+      "preview": "A Piny template preview"
+    }
+  }
+}

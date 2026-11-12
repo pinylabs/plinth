@@ -1,0 +1,18 @@
+---
+// The header sits on the pictures: white words on a soft shade at the top of the page, and stays as the page scrolls.
+interface Props {
+	name: string;
+}
+const { name } = Astro.props;
+---
+
+<header class="fixed inset-x-0 top-0 z-5 bg-linear-to-b from-secondary-950/42 to-secondary-950/0 text-tertiary-50 text-shadow-header">
+	<div class="wrap flex h-20 items-center justify-between max-md:h-16">
+		<a class="font-serif text-mark" href="/">{name}</a>
+		<nav class="caps flex gap-9" aria-label="Main">
+			<a class="max-md:hidden" href="/work/">Work</a>
+			<a class="max-md:hidden" href="/#studio">Studio</a>
+			<a href="#contact">Contact</a>
+		</nav>
+	</div>
+</header>

@@ -1,0 +1,32 @@
+---
+// A full-bleed picture with its caption in the corner: the home's frames, the work page's band and the 404.
+import { photoUrl, type Photo } from "../lib/content.ts";
+
+interface Props {
+	photo: Photo;
+	label: string;
+	href?: string;
+	lazy?: boolean;
+	tag?: "p" | "h1";
+	class?: string;
+}
+const { photo, label, href, lazy = false, tag: Tag = "p", class: className } = Astro.props;
+---
+
+<figure class:list={["relative flex-none basis-full snap-start overflow-hidden", className]}>
+	<img
+		class="pic settle saturate-75"
+		src={photoUrl(photo, 2400)}
+		width="2400"
+		height="1600"
+		loading={lazy ? "lazy" : undefined}
+		fetchpriority={lazy ? undefined : "high"}
+		alt={photo.alt}
+	/>
+	<figcaption class="slide-in absolute bottom-11 left-12 text-tertiary-50 text-shadow-caption max-md:bottom-7 max-md:left-4.5">
+		<span class="caps">{label}</span>
+		<Tag class="mt-2.5 block font-serif text-frame font-normal max-md:text-frame-sm">
+			{href ? <a href={href}><slot /></a> : <slot />}
+		</Tag>
+	</figcaption>
+</figure>

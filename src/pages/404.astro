@@ -1,0 +1,15 @@
+---
+// A page that isn't here: one full-bleed picture, and the way back.
+import Frame from "../components/Frame.astro";
+import Base from "../layouts/Base.astro";
+import { getSite } from "../lib/content.ts";
+
+const site = await getSite();
+---
+
+<Base title={site.notFound.label}>
+	<Frame class="block h-screen min-h-frame-min max-md:h-frame-sm max-md:min-h-frame-min-sm" photo={site.notFound.photo} label={site.notFound.label} tag="h1">{site.notFound.heading}</Frame>
+	<div class="wrap py-17.5">
+		<a class="caps underline underline-offset-4" href="/work/">{site.notFound.link} →</a>
+	</div>
+</Base>

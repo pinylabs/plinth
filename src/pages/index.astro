@@ -1,0 +1,97 @@
+---
+// The home: three full-bleed frames that snap sideways, the studio's statement, the index of projects and the studio.
+import Frame from "../components/Frame.astro";
+import ProjectIndex from "../components/ProjectIndex.astro";
+import Base from "../layouts/Base.astro";
+import { getProjects, getSite, photoUrl } from "../lib/content.ts";
+
+const site = await getSite();
+const projects = await getProjects();
+const frames = projects.filter((project) => project.data.featured).slice(0, 3);
+const pad = (n: number) => String(n).padStart(2, "0");
+---
+
+<Base>
+	<h1 class="sr-only">{site.name}, an architecture studio</h1>
+
+	<div class="relative">
+		<div
+			class="flex h-screen min-h-frame-min snap-x snap-mandatory overflow-x-auto scrollbar-none max-md:h-frame-sm max-md:min-h-frame-min-sm"
+			role="region"
+			aria-label={`${frames.length} projects`}
+			tabindex="0"
+			data-frames
+		>
+			{
+				frames.map((project, i) => (
+					<Frame
+						photo={project.data.cover}
+						label={`${project.data.number} · ${project.data.type} · ${project.data.year}`}
+						href={`/work/${project.id}/`}
+						lazy={i > 0}
+					>
+						{project.data.title}
+					</Frame>
+				))
+			}
+		</div>
+		<div class="caps absolute right-12 bottom-14 z-2 text-tertiary-50 max-md:hidden" aria-hidden="true" data-count>
+			<span data-current>01</span>{frames.map((_, i) => <i class:list={["mx-1.5 mb-0.75 inline-block h-px w-9", i === 0 ? "bg-tertiary-50" : "bg-tertiary-50/50"]} />)}{pad(frames.length)}
+		</div>
+	</div>
+
+	<section class="wrap pt-35 pb-30 max-md:py-17.5">
+		<p class="fade max-w-statement font-serif text-statement max-md:text-statement-sm">
+			{site.statement.start}<span class="text-neutral-500 dark:text-neutral-400">{site.statement.soft}</span>{site.statement.end}
+		</p>
+	</section>
+
+	<section class="wrap" id="work" aria-labelledby="index-title">
+		<h2 class="caps mb-4.5" id="index-title">Index</h2>
+		<ProjectIndex projects={projects} />
+	</section>
+
+	<section class="wrap grid grid-cols-2 items-center gap-16 py-35 max-md:grid-cols-1 max-md:gap-7 max-md:py-17.5" id="studio">
+		<figure class="fade aspect-4/5 overflow-hidden">
+			<img class="pic" loading="lazy" src={photoUrl(site.studio.photo, 1200)} width="1200" height="1500" alt={site.studio.photo.alt} />
+		</figure>
+		<div class="fade">
+			<p class="caps">{site.studio.label}</p>
+			<h2 class="mt-4.5 mb-6 font-serif text-heading max-md:text-heading-sm">{site.studio.heading}</h2>
+			<p class="max-w-lede text-lede text-neutral-500 dark:text-neutral-400">{site.studio.text}</p>
+			<dl class="mt-8 grid grid-cols-studio-facts gap-x-5 gap-y-2.5 text-fact">
+				{
+					site.studio.facts.map((fact) => (
+						<Fragment>
+							<dt class="text-neutral-500 dark:text-neutral-400">{fact.term}</dt>
+							<dd>{fact.detail}</dd>
+						</Fragment>
+					))
+				}
+			</dl>
+		</div>
+	</section>
+</Base>
+
+<script>
+	// The counter follows the frame the reader has swiped to: its number and its lit dash.
+	const frames = document.querySelector<HTMLElement>("[data-frames]");
+	const count = document.querySelector<HTMLElement>("[data-count]");
+	if (frames && count) {
+		const dashes = [...count.querySelectorAll("i")];
+		const current = count.querySelector<HTMLElement>("[data-current]");
+		let shown = 0;
+		frames.addEventListener(
+			"scroll",
+			() => {
+				const index = Math.round(frames.scrollLeft / frames.clientWidth);
+				if (index === shown || !dashes[index]) return;
+				dashes[shown].classList.replace("bg-tertiary-50", "bg-tertiary-50/50");
+				dashes[index].classList.replace("bg-tertiary-50/50", "bg-tertiary-50");
+				if (current) current.textContent = String(index + 1).padStart(2, "0");
+				shown = index;
+			},
+			{ passive: true },
+		);
+	}
+</script>

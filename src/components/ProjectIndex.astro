@@ -1,0 +1,29 @@
+---
+// The index: a quiet list of the projects; pointing at a row shows its building beside it.
+import { kindAndSize, photoUrl, type Project } from "../lib/content.ts";
+
+interface Props {
+	projects: Project[];
+}
+const { projects } = Astro.props;
+---
+
+<div class="border-t border-neutral-900 dark:border-neutral-100">
+	{
+		projects.map((project) => (
+			<a
+				class="row group relative grid grid-cols-index items-baseline gap-5 border-b border-neutral-200 py-5.5 hover:pl-3.5 max-md:grid-cols-index-sm dark:border-neutral-800"
+				href={`/work/${project.id}/`}
+			>
+				<span class="caps text-neutral-500 dark:text-neutral-400">{project.data.number}</span>
+				<b class="font-serif text-row font-normal max-md:text-row-sm">{project.data.title}</b>
+				<span class="max-md:hidden">{project.data.place}</span>
+				<span class="max-md:hidden">{kindAndSize(project)}</span>
+				<span class="caps">{project.data.year}</span>
+				<span class="pointer-events-none absolute top-1/2 right-30 z-2 aspect-4/3 w-65 -translate-y-1/2 opacity-0 transition-opacity duration-500 group-hover:opacity-100 max-md:hidden">
+					<img class="pic" loading="lazy" src={photoUrl(project.data.cover, 600)} width="600" height="450" alt="" />
+				</span>
+			</a>
+		))
+	}
+</div>

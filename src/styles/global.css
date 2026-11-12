@@ -1,0 +1,93 @@
+/* Plinth's one stylesheet. The tokens are in theme.css; the pages are styled with Tailwind's utilities in their
+   markup. What stays here is what utilities cannot say cleanly: the page column and the small capitals every page
+   repeats, and the motion. */
+@import "tailwindcss";
+@import "./theme.css";
+
+/* Dark follows the visitor's system, as the design always has. */
+@custom-variant dark (@media (prefers-color-scheme: dark));
+
+@utility scrollbar-none {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@layer base {
+  /* Tailwind's preflight gives html a line height of 1.5; Plinth's text keeps the browser's normal one. */
+  html {
+    @apply bg-neutral-50 leading-normal dark:bg-neutral-950;
+  }
+  body {
+    @apply overflow-x-clip bg-neutral-50 font-sans font-light text-neutral-900 antialiased dark:bg-neutral-950 dark:text-neutral-100;
+  }
+  /* The ring takes the colour of the words it surrounds: ink on the ground, white on a picture. */
+  :focus-visible {
+    @apply outline-2 outline-offset-4 outline-current;
+  }
+}
+
+@layer components {
+  /* The page column, with the page's side gutter. */
+  .wrap {
+    @apply mx-auto max-w-page px-12 max-md:px-4.5;
+  }
+
+  /* Small capitals: labels, numbers, years and the menu. */
+  .caps {
+    @apply text-caps font-medium uppercase;
+  }
+
+  /* A picture that fills its frame, on concrete while it loads. */
+  .pic {
+    @apply block size-full bg-primary-300 object-cover dark:bg-primary-700;
+  }
+}
+
+/* Motion. Its signature is stillness: pictures settle slowly, a caption slides in, the words fade up as they come
+   into view, and a project's picture grows into its page. Only transform and opacity move, so it stays on the
+   compositor. Under prefers-reduced-motion everything is still, and a browser without scroll timelines simply shows
+   the page. */
+
+/* Page changes: the browser's cross-document view transition. A picture that names itself the same on both pages
+   grows into its place; the rest fades and slides. */
+@view-transition { navigation: auto; }
+@media (prefers-reduced-motion: reduce) {
+  @view-transition { navigation: none; }
+}
+
+@layer components {
+  ::view-transition-old(root) { animation: 260ms cubic-bezier(0.4, 0, 1, 1) both vt-out; }
+  ::view-transition-new(root) { animation: 420ms cubic-bezier(0, 0, 0.2, 1) 80ms both vt-in; }
+  ::view-transition-group(*) { animation-duration: 520ms; animation-timing-function: var(--ease-glide); }
+  @keyframes vt-out { to { opacity: 0; transform: translateY(-12px); } }
+  @keyframes vt-in { from { opacity: 0; transform: translateY(24px); } }
+
+  /* A project's picture at the top of its page. */
+  .hero-pic { view-transition-name: hero; }
+
+  /* A page's first moment: its title rises. */
+  .rise { animation: rise 0.9s var(--ease-glide) both; animation-delay: calc(var(--i, 0) * 110ms + 120ms); }
+  @keyframes rise { from { opacity: 0; transform: translateY(36px); } }
+
+  /* The frames: each picture settles into place, and its caption slides in after it. */
+  .settle { animation: settle 2.4s var(--ease-settle) both; }
+  @keyframes settle { from { transform: scale(1.06); opacity: 0; } }
+  .slide-in { animation: slide-in 1.2s var(--ease-glide) 0.8s both; }
+  @keyframes slide-in { from { opacity: 0; transform: translateX(-24px); } }
+
+  /* Calm: the words and pictures fade in as they come into view, opacity only. */
+  @supports (animation-timeline: view()) {
+    .fade { animation: fade linear both; animation-timeline: view(); animation-range: entry 0% entry 90%; }
+  }
+  @keyframes fade { from { opacity: 0; } }
+
+  /* The index: a row steps in when pointed at, and its picture appears beside it. */
+  .row { transition: padding 0.5s var(--ease-glide); }
+
+  /* Still: reduced motion. */
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+  }
+}

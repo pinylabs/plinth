@@ -1,0 +1,166 @@
+/* Plinth's design tokens, the one file that sets the template's look. Every colour, face, size, measure and easing
+   the pages use is named here, and the markup reaches them only through Tailwind's utilities: change a value here and
+   every page follows. `static` keeps every token in the stylesheet, so a design panel can edit it live. */
+@theme static {
+  /* Tailwind's own palette, type scale and measures are replaced by Plinth's, so nothing off-brand can slip in. */
+  --color-*: initial;
+  --font-*: initial;
+  --text-*: initial;
+  --leading-*: initial;
+  --tracking-*: initial;
+  --radius-*: initial;
+  --shadow-*: initial;
+  --text-shadow-*: initial;
+  --container-*: initial;
+
+  --color-transparent: transparent;
+  --color-current: currentColor;
+
+  /* Neutral: the page, from the light ground to the ink. Light pages use ground 50, rule 200, soft words 500 and
+     ink 900; dark pages mirror them with ink 100, soft words 400, rule 800 and ground 950. */
+  --color-neutral: #161615;
+  --color-neutral-50: #f7f6f3;
+  --color-neutral-100: #ebe8e1;
+  --color-neutral-200: #dedcd6;
+  --color-neutral-300: #b8b5ae;
+  --color-neutral-400: #8f8c85;
+  --color-neutral-500: #7d7b76;
+  --color-neutral-600: #5d5b56;
+  --color-neutral-700: #403e3a;
+  --color-neutral-800: #26251f;
+  --color-neutral-900: #161615;
+  --color-neutral-950: #101010;
+
+  /* Primary: concrete, the stone the pictures stand on while they load (300 in light, 700 in dark). */
+  --color-primary: #c9c6be;
+  --color-primary-50: #f6f5f2;
+  --color-primary-100: #ecebe6;
+  --color-primary-200: #dcd9d2;
+  --color-primary-300: #c9c6be;
+  --color-primary-400: #aeaba2;
+  --color-primary-500: #929087;
+  --color-primary-600: #75736b;
+  --color-primary-700: #3a3833;
+  --color-primary-800: #2d2c28;
+  --color-primary-900: #21201d;
+  --color-primary-950: #171614;
+
+  /* Secondary: the near-black shade at the top of a picture, under the header's words (950). */
+  --color-secondary: #121211;
+  --color-secondary-50: #f4f4f3;
+  --color-secondary-100: #e4e4e2;
+  --color-secondary-200: #c9c9c6;
+  --color-secondary-300: #a6a6a2;
+  --color-secondary-400: #7e7e7a;
+  --color-secondary-500: #5f5f5b;
+  --color-secondary-600: #4a4a47;
+  --color-secondary-700: #393936;
+  --color-secondary-800: #282826;
+  --color-secondary-900: #1c1c1a;
+  --color-secondary-950: #121211;
+
+  /* Tertiary: white, the words that sit on a picture (50), and the warm whites below it. */
+  --color-tertiary: #ffffff;
+  --color-tertiary-50: #ffffff;
+  --color-tertiary-100: #faf9f7;
+  --color-tertiary-200: #f2f0ec;
+  --color-tertiary-300: #e6e3dd;
+  --color-tertiary-400: #d4d0c8;
+  --color-tertiary-500: #bdb8ae;
+  --color-tertiary-600: #9d988e;
+  --color-tertiary-700: #7b776f;
+  --color-tertiary-800: #5a5751;
+  --color-tertiary-900: #3b3935;
+  --color-tertiary-950: #24231f;
+
+  /* Faces, loaded from Google Fonts by the layout: Hanken Grotesk for the words, Gloock for names and statements. */
+  --font-sans: "Hanken Grotesk", system-ui, sans-serif;
+  --font-serif: "Gloock", Georgia, serif;
+
+  /* Type scale. Each size carries its usual line height and tracking; `leading-*` and `tracking-*` adjust one use. */
+  --text-caps: 12px;
+  --text-caps--line-height: normal;
+  --text-caps--letter-spacing: 0.18em;
+  --text-caption: 13px;
+  --text-caption--line-height: normal;
+  --text-small: 14px;
+  --text-small--line-height: normal;
+  --text-fact: 15px;
+  --text-fact--line-height: normal;
+  --text-body: 16px;
+  --text-body--line-height: normal;
+  --text-lede: 18px;
+  --text-lede--line-height: 1.65;
+  --text-story: 19px;
+  --text-story--line-height: 1.7;
+  --text-row-sm: 22px;
+  --text-row-sm--line-height: normal;
+  --text-sign: 22px;
+  --text-sign--line-height: normal;
+  --text-lead-sm: 23px;
+  --text-lead-sm--line-height: 1.3;
+  --text-mark: 26px;
+  --text-mark--line-height: normal;
+  --text-mark--letter-spacing: 0.01em;
+  --text-statement-sm: 28px;
+  --text-statement-sm--line-height: 1.18;
+  --text-row: 30px;
+  --text-row--line-height: normal;
+  --text-lead: 30px;
+  --text-lead--line-height: 1.3;
+  --text-heading-sm: 32px;
+  --text-heading-sm--line-height: 1.1;
+  --text-frame-sm: 38px;
+  --text-frame-sm--line-height: 1;
+  --text-heading: 44px;
+  --text-heading--line-height: 1.1;
+  --text-statement: 46px;
+  --text-statement--line-height: 1.18;
+  --text-title-sm: 46px;
+  --text-title-sm--line-height: 1;
+  --text-frame: 64px;
+  --text-frame--line-height: 1;
+  --text-title: 84px;
+  --text-title--line-height: 1;
+
+  --leading-normal: normal;
+  --tracking-normal: 0em;
+
+  /* The words on a picture lift off it with a soft shadow: the header's, and a frame's caption. */
+  --text-shadow-header: 0 1px 12px rgb(0 0 0 / 0.25);
+  --text-shadow-caption: 0 1px 18px rgb(0 0 0 / 0.35);
+
+  /* The phone layout starts below 761px, as the design's does. */
+  --breakpoint-md: 47.5625rem;
+
+  /* Spacing follows Tailwind's 4px step; these are the heights of the pictures, which are not a step of it. */
+  --spacing: 0.25rem;
+  --spacing-frame-sm: 78vh;
+  --spacing-frame-min: 620px;
+  --spacing-frame-min-sm: 520px;
+  --spacing-hero: 88vh;
+  --spacing-hero-sm: 60vh;
+  --spacing-hero-min: 560px;
+  --spacing-hero-min-sm: 380px;
+  --spacing-band: 80vh;
+  --spacing-band-sm: 50vh;
+
+  /* Measures: the page, the home's statement and the studio's words. */
+  --container-page: 1400px;
+  --container-statement: 1040px;
+  --container-lede: 460px;
+
+  /* Grids: the index's columns on a desktop and a phone, the facts beside their names, a project's title and its
+     facts, a pair of pictures, and the footer. */
+  --grid-template-columns-index: 70px 1.4fr 1fr 1fr 90px;
+  --grid-template-columns-index-sm: 34px 1fr 60px;
+  --grid-template-columns-studio-facts: 140px 1fr;
+  --grid-template-columns-facts: 120px 1fr;
+  --grid-template-columns-title: 1.3fr 1fr;
+  --grid-template-columns-pair: 1fr 1.6fr;
+  --grid-template-columns-footer: 1.4fr 1fr 1fr;
+
+  /* Motion: the easing every settle and glide shares. */
+  --ease-glide: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-settle: cubic-bezier(0.2, 0.7, 0.2, 1);
+}

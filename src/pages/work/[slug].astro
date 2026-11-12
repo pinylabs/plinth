@@ -1,0 +1,113 @@
+---
+// A project's page: its picture, its title and facts, its words, and its pictures down the page.
+import { render } from "astro:content";
+import Base from "../../layouts/Base.astro";
+import { credits, getProjects, photoUrl, projectPhotos, type Photo, type Project } from "../../lib/content.ts";
+
+export async function getStaticPaths() {
+	const projects = await getProjects();
+	return projects.map((project, i) => ({
+		params: { slug: project.id },
+		props: { project, next: projects[(i + 1) % projects.length] },
+	}));
+}
+
+interface Props {
+	project: Project;
+	next: Project;
+}
+const { project, next } = Astro.props;
+const { data } = project;
+const { Content } = await render(project);
+
+// The gallery runs in threes: two pictures side by side, then one the width of the page.
+const groups: { pair: Photo[]; wide?: Photo }[] = [];
+for (let i = 0; i < data.gallery.length; i += 3) {
+	groups.push({ pair: data.gallery.slice(i, i + 2), wide: data.gallery[i + 2] });
+}
+const facts = [
+	["Place", data.place],
+	["Client", data.client],
+	...(data.size ? [["Area", data.size]] : []),
+	["Structure", data.structure],
+];
+---
+
+<Base title={data.title} description={data.intro}>
+	<figure class="hero-pic h-hero min-h-hero-min overflow-hidden max-md:h-hero-sm max-md:min-h-hero-min-sm">
+		<img class="pic saturate-75" src={photoUrl(data.cover, 2400)} width="2400" height="1600" fetchpriority="high" alt={data.cover.alt} />
+	</figure>
+
+	<div class="wrap">
+		<div class="grid grid-cols-title gap-15 pt-17.5 pb-22.5 max-md:grid-cols-1 max-md:gap-7 max-md:py-10">
+			<div>
+				<p class="caps">{data.number} · {data.type} · {data.year}</p>
+				<h1 class="rise font-serif text-title max-md:text-title-sm">{data.title}</h1>
+			</div>
+			<dl class="grid grid-cols-facts gap-x-5 gap-y-3 self-end border-t border-neutral-900 pt-4.5 text-fact dark:border-neutral-100">
+				{
+					facts.map(([term, detail]) => (
+						<Fragment>
+							<dt class="text-neutral-500 dark:text-neutral-400">{term}</dt>
+							<dd>{detail}</dd>
+						</Fragment>
+					))
+				}
+				<dt class="text-neutral-500 dark:text-neutral-400">Photos</dt>
+				<dd>
+					{credits(projectPhotos(project)).map((credit, i) => (
+						<Fragment>{i > 0 && ", "}<a href={credit.page}>{credit.name}</a></Fragment>
+					))}
+				</dd>
+			</dl>
+		</div>
+
+		<div class="fade grid grid-cols-2 gap-15 pb-27.5 max-md:grid-cols-1 max-md:gap-7">
+			<p class="font-serif text-lead max-md:text-lead-sm">{data.intro}</p>
+			<div class="space-y-5 text-story text-neutral-500 dark:text-neutral-400">
+				<Content />
+			</div>
+		</div>
+	</div>
+
+	{
+		groups.map((group) => (
+			<Fragment>
+				{group.pair.length > 0 && (
+					<div class="wrap">
+						<div class:list={["grid gap-6 pb-6 max-md:grid-cols-1", group.pair.length > 1 ? "grid-cols-pair" : "grid-cols-1"]}>
+							{group.pair.map((photo, i) => (
+								<figure class="fade flex flex-col">
+									<div class="min-h-0 flex-1 overflow-hidden">
+										<img
+											class="pic"
+											loading="lazy"
+											src={photoUrl(photo, i === 0 && group.pair.length > 1 ? 1000 : 1600)}
+											width={i === 0 && group.pair.length > 1 ? 1000 : 1600}
+											height="1500"
+											alt={photo.alt}
+										/>
+									</div>
+									{photo.caption && <figcaption class="mt-2.5 text-caption text-neutral-500 dark:text-neutral-400">{photo.caption}</figcaption>}
+								</figure>
+							))}
+						</div>
+					</div>
+				)}
+				{group.wide && (
+					<figure class="fade mb-30 h-band overflow-hidden max-md:mb-15 max-md:h-band-sm">
+						<img class="pic" loading="lazy" src={photoUrl(group.wide, 2400)} width="2400" height="1600" alt={group.wide.alt} />
+						{group.wide.caption && <figcaption class="sr-only">{group.wide.caption}</figcaption>}
+					</figure>
+				)}
+			</Fragment>
+		))
+	}
+
+	<div class="wrap">
+		<a class="flex items-baseline justify-between border-t border-neutral-900 pt-7.5 pb-20 dark:border-neutral-100" href={`/work/${next.id}/`}>
+			<span class="caps">Next project</span>
+			<b class="font-serif text-statement leading-normal font-normal max-md:text-statement-sm">{next.data.title} →</b>
+		</a>
+	</div>
+</Base>

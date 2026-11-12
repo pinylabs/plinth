@@ -1,0 +1,17 @@
+---
+// The work: every project in the index, under a picture of one of them.
+import Frame from "../../components/Frame.astro";
+import ProjectIndex from "../../components/ProjectIndex.astro";
+import Base from "../../layouts/Base.astro";
+import { getProjects, getSite } from "../../lib/content.ts";
+
+const site = await getSite();
+const projects = await getProjects();
+---
+
+<Base title={site.work.heading}>
+	<Frame class="block h-band max-md:h-band-sm" photo={site.work.photo} label={site.work.label} tag="h1">{site.work.heading}</Frame>
+	<section class="wrap pt-35 pb-35 max-md:py-17.5" aria-label="Index of projects">
+		<ProjectIndex projects={projects} />
+	</section>
+</Base>

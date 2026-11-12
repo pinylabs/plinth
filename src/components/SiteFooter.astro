@@ -1,0 +1,24 @@
+---
+// The footer every page shares: the studio, its address, the photos' credits, and the Pinies who made the site.
+import { credits, getProjects, getSite, projectPhotos } from "../lib/content.ts";
+
+const site = await getSite();
+const projects = await getProjects();
+const photographers = credits([...projects.flatMap(projectPhotos), site.studio.photo, site.work.photo, site.notFound.photo]);
+---
+
+<footer id="contact">
+	<div class="wrap grid grid-cols-footer gap-5 pb-13.5 text-small text-neutral-500 before:col-span-full before:mb-3.5 before:border-t before:border-neutral-900 max-md:grid-cols-1 max-md:pb-10 dark:text-neutral-400 dark:before:border-neutral-100">
+		<div>
+			<b class="mb-2 block font-serif text-sign font-normal text-neutral-900 dark:text-neutral-100">{site.name}</b>
+			{site.footer.note} Photos: {photographers.map((credit, i) => (
+				<Fragment>{i > 0 && ", "}<a href={credit.page}>{credit.name}</a></Fragment>
+			))} on Unsplash.
+		</div>
+		<div>{site.contact.address}<br />{site.contact.email}</div>
+		<div>
+			{site.footer.preview}
+			<p class="mt-2">Made by the Pinies in <a class="whitespace-nowrap text-neutral-900 dark:text-neutral-100" href="https://piny.studio/home/"><img class="me-1 inline-block size-5 align-middle" src="/brand/piny-studio-mark.png" width="20" height="20" alt="" /><span class="font-medium">Piny Studio</span></a></p>
+		</div>
+	</div>
+</footer>
