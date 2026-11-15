@@ -9,6 +9,8 @@
   --leading-*: initial;
   --tracking-*: initial;
   --radius-*: initial;
+  /* The one rounded shape: the dark pill that lifts the frames' counter off any photo. */
+  --radius-pill: 9999px;
   --shadow-*: initial;
   --text-shadow-*: initial;
   --container-*: initial;
@@ -24,7 +26,7 @@
   --color-neutral-200: #dedcd6;
   --color-neutral-300: #b8b5ae;
   --color-neutral-400: #8f8c85;
-  --color-neutral-500: #7d7b76;
+  --color-neutral-500: #73716c;
   --color-neutral-600: #5d5b56;
   --color-neutral-700: #403e3a;
   --color-neutral-800: #26251f;
