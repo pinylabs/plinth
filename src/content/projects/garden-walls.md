@@ -9,18 +9,18 @@ year: 2022
 client: Haldon Town Council
 structure: Concrete and rammed-earth walls
 cover:
-  src: https://images.unsplash.com/photo-1787228164960-2f08d4419f9d
+  src: ../../assets/photos/curved-walls-in-a-park.jpg
   alt: Curved concrete walls in a park
   photographer: Mattia Revelant
   page: https://unsplash.com/photos/curved-concrete-walls-in-park-wWFy4g4iOHs
 intro: "Walls that make a park into rooms: one for shade, one for wind, one for the market."
 gallery:
-  - src: https://images.unsplash.com/photo-1787228770216-669baf984e87
+  - src: ../../assets/photos/board-marked-concrete-curve.jpg
     alt: A curved wall's board-marked face
     caption: The market wall, board-marked.
     photographer: Mattia Revelant
     page: https://unsplash.com/photos/curved-concrete-structure-with-board-marked-texture-against-a-clear-blue-sky-knOOfAu9geA
-  - src: https://images.unsplash.com/photo-1546414701-81cc6963c67f
+  - src: ../../assets/photos/grey-concrete-building.jpg
     alt: A grey concrete building beyond the park
     caption: The library, from the shade garden.
     photographer: Simone Hutsch

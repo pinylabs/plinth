@@ -16,7 +16,7 @@ They are Astro content collections, so they change without touching the pages:
 - `src/content/projects/`: one Markdown file a project. Its frontmatter holds the number, title, place, type, size, year, client, structure, its cover photo, its first sentence and its gallery; its body is the project's text. A project with `featured: true` is one of the home's three frames; every project is in the index, at `/work/`, and has its own page at `/work/<file name>/`.
 - `src/content/site.json`: the studio's statement, the studio band, the work page's and the missing page's pictures, the address and the footer.
 
-A photo is its Unsplash address without the query, what it shows, the photographer and the photo's page; the pages add the width and credit the photographer.
+A photo is its file in `src/assets/photos/` (the path is relative to the content file), what it shows, the photographer and the photo's Unsplash page. The pages draw it through Astro's `<Image>`, which writes WebP copies at the widths each place needs when the site is built, and credit the photographer.
 
 ## Its look
 
@@ -24,14 +24,14 @@ The pages are styled with Tailwind CSS 4. Every colour, face, size, measure and 
 
 ## Photos
 
-They are linked from Unsplash and never copied into this repository:
+The site keeps its own copies in `src/assets/photos/`, each at the width its largest place needs, under the Unsplash License:
 
-- The first frame and The Quarry Library's picture: [Simone Hutsch](https://unsplash.com/@heysupersimi) on Unsplash, [Unsplash License](https://unsplash.com/license), linked from [its page](https://unsplash.com/photos/gray-concrete-monolith-ItvVUpgac0o), not copied.
-- The second frame, Low Street Courts' picture and the missing page: [Simone Hutsch](https://unsplash.com/@heysupersimi) on Unsplash, [Unsplash License](https://unsplash.com/license), linked from [its page](https://unsplash.com/photos/landscape-photography-of-gray-concrete-building-XK0faa4_mCQ), not copied.
-- The third frame and Shore Pavilion's picture: [Mattia Revelant](https://unsplash.com/@vez02) on Unsplash, [Unsplash License](https://unsplash.com/license), linked from [its page](https://unsplash.com/photos/curved-concrete-structure-with-board-marked-texture-against-a-clear-blue-sky-knOOfAu9geA), not copied.
-- Garden Walls' picture and the work page: [Mattia Revelant](https://unsplash.com/@vez02) on Unsplash, [Unsplash License](https://unsplash.com/license), linked from [its page](https://unsplash.com/photos/curved-concrete-walls-in-park-wWFy4g4iOHs), not copied.
-- White House, Fell Road's picture: [Stefan Spassov](https://unsplash.com/@stefanspassov) on Unsplash, [Unsplash License](https://unsplash.com/license), linked from [its page](https://unsplash.com/photos/interior-view-of-white-building-k87dHceae1w), not copied.
-- The studio band: [insung yoon](https://unsplash.com/@insungpandora) on Unsplash, [Unsplash License](https://unsplash.com/license), linked from [its page](https://unsplash.com/photos/modern-dining-room-with-warm-natural-light-raTBX-Mo4x8), not copied.
+- The first frame and The Quarry Library's picture: [Simone Hutsch](https://unsplash.com/@heysupersimi) on Unsplash, [Unsplash License](https://unsplash.com/license), from [its page](https://unsplash.com/photos/gray-concrete-monolith-ItvVUpgac0o), kept as `src/assets/photos/concrete-monolith.jpg`.
+- The second frame, Low Street Courts' picture and the missing page: [Simone Hutsch](https://unsplash.com/@heysupersimi) on Unsplash, [Unsplash License](https://unsplash.com/license), from [its page](https://unsplash.com/photos/landscape-photography-of-gray-concrete-building-XK0faa4_mCQ), kept as `src/assets/photos/grey-concrete-building.jpg`.
+- The third frame and Shore Pavilion's picture: [Mattia Revelant](https://unsplash.com/@vez02) on Unsplash, [Unsplash License](https://unsplash.com/license), from [its page](https://unsplash.com/photos/curved-concrete-structure-with-board-marked-texture-against-a-clear-blue-sky-knOOfAu9geA), kept as `src/assets/photos/board-marked-concrete-curve.jpg`.
+- Garden Walls' picture and the work page: [Mattia Revelant](https://unsplash.com/@vez02) on Unsplash, [Unsplash License](https://unsplash.com/license), from [its page](https://unsplash.com/photos/curved-concrete-walls-in-park-wWFy4g4iOHs), kept as `src/assets/photos/curved-walls-in-a-park.jpg`.
+- White House, Fell Road's picture: [Stefan Spassov](https://unsplash.com/@stefanspassov) on Unsplash, [Unsplash License](https://unsplash.com/license), from [its page](https://unsplash.com/photos/interior-view-of-white-building-k87dHceae1w), kept as `src/assets/photos/white-building-interior.jpg`.
+- The studio band: [insung yoon](https://unsplash.com/@insungpandora) on Unsplash, [Unsplash License](https://unsplash.com/license), from [its page](https://unsplash.com/photos/modern-dining-room-with-warm-natural-light-raTBX-Mo4x8), kept as `src/assets/photos/dining-room-in-warm-light.jpg`.
 
 The projects' pages show these same six photos again in their galleries.
 

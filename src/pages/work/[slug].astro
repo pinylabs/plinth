@@ -1,8 +1,9 @@
 ---
 // A project's page: its picture, its title and facts, its words, and its pictures down the page.
+import { Image } from "astro:assets";
 import { render } from "astro:content";
 import Base from "../../layouts/Base.astro";
-import { credits, getProjects, photoUrl, projectPhotos, type Photo, type Project } from "../../lib/content.ts";
+import { credits, getProjects, projectPhotos, type Photo, type Project } from "../../lib/content.ts";
 
 export async function getStaticPaths() {
 	const projects = await getProjects();
@@ -35,7 +36,7 @@ const facts = [
 
 <Base title={data.title} description={data.intro}>
 	<figure class="hero-pic h-hero min-h-hero-min overflow-hidden max-md:h-hero-sm max-md:min-h-hero-min-sm">
-		<img class="pic saturate-75" src={photoUrl(data.cover, 2400)} width="2400" height="1600" fetchpriority="high" alt={data.cover.alt} />
+		<Image class="pic saturate-75" src={data.cover.src} widths={[800, 1600, 2400]} sizes="100vw" priority alt={data.cover.alt} />
 	</figure>
 
 	<div class="wrap">
@@ -79,12 +80,11 @@ const facts = [
 							{group.pair.map((photo, i) => (
 								<figure class="fade flex flex-col">
 									<div class="min-h-0 flex-1 overflow-hidden">
-										<img
+										<Image
 											class="pic"
-											loading="lazy"
-											src={photoUrl(photo, i === 0 && group.pair.length > 1 ? 1000 : 1600)}
-											width={i === 0 && group.pair.length > 1 ? 1000 : 1600}
-											height="1500"
+											src={photo.src}
+											widths={i === 0 && group.pair.length > 1 ? [500, 1000] : [800, 1600]}
+											sizes={group.pair.length > 1 ? (i === 0 ? "(max-width: 767px) 100vw, 40vw" : "(max-width: 767px) 100vw, 60vw") : "100vw"}
 											alt={photo.alt}
 										/>
 									</div>
@@ -96,7 +96,7 @@ const facts = [
 				)}
 				{group.wide && (
 					<figure class="fade mb-30 h-band overflow-hidden max-md:mb-15 max-md:h-band-sm">
-						<img class="pic" loading="lazy" src={photoUrl(group.wide, 2400)} width="2400" height="1600" alt={group.wide.alt} />
+						<Image class="pic" src={group.wide.src} widths={[800, 1600, 2400]} sizes="100vw" alt={group.wide.alt} />
 						{group.wide.caption && <figcaption class="sr-only">{group.wide.caption}</figcaption>}
 					</figure>
 				)}

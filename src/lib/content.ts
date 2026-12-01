@@ -1,13 +1,8 @@
-// The helpers the pages share: a photo's address at a width, the projects in their order, and the credits.
+// The helpers the pages share: the projects in their order, the studio's words and the credits.
 import { getCollection, getEntry, type CollectionEntry } from "astro:content";
 
 export type Photo = CollectionEntry<"projects">["data"]["cover"];
 export type Project = CollectionEntry<"projects">;
-
-/** A photo's Unsplash address at the width it is shown at; the photo itself stays on Unsplash. */
-export function photoUrl(photo: Photo, width: number): string {
-	return `${photo.src}?w=${width}&q=75&auto=format&fit=crop`;
-}
 
 /** The projects in the order of their numbers. */
 export async function getProjects(): Promise<Project[]> {

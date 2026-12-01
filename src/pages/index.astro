@@ -3,7 +3,8 @@
 import Frame from "../components/Frame.astro";
 import ProjectIndex from "../components/ProjectIndex.astro";
 import Base from "../layouts/Base.astro";
-import { getProjects, getSite, photoUrl } from "../lib/content.ts";
+import { Image } from "astro:assets";
+import { getProjects, getSite } from "../lib/content.ts";
 
 const site = await getSite();
 const projects = await getProjects();
@@ -53,7 +54,7 @@ const pad = (n: number) => String(n).padStart(2, "0");
 
 	<section class="wrap grid grid-cols-2 items-center gap-16 py-35 max-md:grid-cols-1 max-md:gap-7 max-md:py-17.5" id="studio">
 		<figure class="fade aspect-4/5 overflow-hidden">
-			<img class="pic" loading="lazy" src={photoUrl(site.studio.photo, 1200)} width="1200" height="1500" alt={site.studio.photo.alt} />
+			<Image class="pic" src={site.studio.photo.src} widths={[600, 1200]} sizes="(max-width: 767px) 100vw, 50vw" alt={site.studio.photo.alt} />
 		</figure>
 		<div class="fade">
 			<p class="caps">{site.studio.label}</p>

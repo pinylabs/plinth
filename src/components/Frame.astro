@@ -1,6 +1,7 @@
 ---
 // A full-bleed picture with its caption in the corner: the home's frames, the work page's band and the 404.
-import { photoUrl, type Photo } from "../lib/content.ts";
+import { Image } from "astro:assets";
+import type { Photo } from "../lib/content.ts";
 
 interface Props {
 	photo: Photo;
@@ -14,13 +15,12 @@ const { photo, label, href, lazy = false, tag: Tag = "p", class: className } = A
 ---
 
 <figure class:list={["relative flex-none basis-full snap-start overflow-hidden", className]}>
-	<img
+	<Image
 		class="pic settle saturate-75"
-		src={photoUrl(photo, 2400)}
-		width="2400"
-		height="1600"
-		loading={lazy ? "lazy" : undefined}
-		fetchpriority={lazy ? undefined : "high"}
+		src={photo.src}
+		widths={[800, 1600, 2400]}
+		sizes="100vw"
+		priority={!lazy}
 		alt={photo.alt}
 	/>
 	<figcaption class="slide-in absolute bottom-11 left-12 text-tertiary-50 text-shadow-caption max-md:bottom-7 max-md:left-4.5">

@@ -17,7 +17,7 @@
         { "term": "Awards", "detail": "RIBA Regional 2024, 2025" }
       ],
       "photo": {
-        "src": "https://images.unsplash.com/photo-1768836180164-070b4c1a8f94",
+        "src": "../assets/photos/dining-room-in-warm-light.jpg",
         "alt": "A dining room in warm natural light",
         "photographer": "insung yoon",
         "page": "https://unsplash.com/photos/modern-dining-room-with-warm-natural-light-raTBX-Mo4x8"
@@ -27,7 +27,7 @@
       "label": "Index · Five projects",
       "heading": "Work",
       "photo": {
-        "src": "https://images.unsplash.com/photo-1787228164960-2f08d4419f9d",
+        "src": "../assets/photos/curved-walls-in-a-park.jpg",
         "alt": "Curved concrete walls framing a garden",
         "photographer": "Mattia Revelant",
         "page": "https://unsplash.com/photos/curved-concrete-walls-in-park-wWFy4g4iOHs"
@@ -38,7 +38,7 @@
       "heading": "There is no page here",
       "link": "Back to the work",
       "photo": {
-        "src": "https://images.unsplash.com/photo-1546414701-81cc6963c67f",
+        "src": "../assets/photos/grey-concrete-building.jpg",
         "alt": "A grey concrete building",
         "photographer": "Simone Hutsch",
         "page": "https://unsplash.com/photos/landscape-photography-of-gray-concrete-building-XK0faa4_mCQ"

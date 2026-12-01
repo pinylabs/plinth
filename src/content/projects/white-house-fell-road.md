@@ -8,18 +8,18 @@ year: 2021
 client: A private client
 structure: Lime-rendered blockwork, oak floors
 cover:
-  src: https://images.unsplash.com/photo-1451438143976-4e1aa4f7f153
+  src: ../../assets/photos/white-building-interior.jpg
   alt: A white interior under a long roof light
   photographer: Stefan Spassov
   page: https://unsplash.com/photos/interior-view-of-white-building-k87dHceae1w
 intro: A house for one family and many books, lit from a single long slot in its roof.
 gallery:
-  - src: https://images.unsplash.com/photo-1768836180164-070b4c1a8f94
+  - src: ../../assets/photos/dining-room-in-warm-light.jpg
     alt: A dining room in warm natural light
     caption: The dining room, late afternoon.
     photographer: insung yoon
     page: https://unsplash.com/photos/modern-dining-room-with-warm-natural-light-raTBX-Mo4x8
-  - src: https://images.unsplash.com/photo-1451438143976-4e1aa4f7f153
+  - src: ../../assets/photos/white-building-interior.jpg
     alt: The white hall under the roof light
     caption: The hall, under the slot.
     photographer: Stefan Spassov
