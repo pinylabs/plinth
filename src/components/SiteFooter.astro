@@ -1,6 +1,8 @@
 ---
 // The footer every page shares: the studio, its address, the photos' credits, and the Pinies who made the site.
 import { credits, getProjects, getSite, projectPhotos } from "../lib/content.ts";
+import AstroMark from "./AstroMark.astro";
+import PiniesFaces from "./PiniesFaces.astro";
 
 const site = await getSite();
 const projects = await getProjects();
@@ -18,7 +20,10 @@ const photographers = credits([...projects.flatMap(projectPhotos), site.studio.p
 		<div>{site.contact.address}<br />{site.contact.email}</div>
 		<div>
 			{site.footer.preview}
-			<p class="mt-2">Made by the Pinies in <a class="whitespace-nowrap text-neutral-900 dark:text-neutral-100" href="https://piny.studio/home/"><img class="me-1 inline-block size-5 align-middle" src="/brand/piny-studio-mark.png" width="20" height="20" alt="" /><span class="font-medium">Piny Studio</span></a></p>
+			<div class="mt-2 flex flex-wrap items-end gap-x-3 gap-y-2">
+				<PiniesFaces size={40} id="footer-pinies" />
+				<p class="min-w-40 flex-1">Made by the Pinies in <a class="whitespace-nowrap text-neutral-900 dark:text-neutral-100" href="https://piny.studio/home/"><img class="me-1 inline-block size-5 align-middle" src="/brand/piny-studio-mark.png" width="20" height="20" alt="" /><span class="font-medium">Piny Studio</span></a>, on <a class="whitespace-nowrap text-neutral-900 dark:text-neutral-100" href="https://astro.build/"><AstroMark /><span class="font-medium">Astro</span></a>.</p>
+			</div>
 		</div>
 	</div>
 </footer>
