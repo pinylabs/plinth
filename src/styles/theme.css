@@ -76,8 +76,8 @@
   --color-tertiary-950: #24231f;
 
   /* Faces, loaded from Google Fonts by the layout: Hanken Grotesk for the words, Gloock for names and statements. */
-  --font-sans: "Hanken Grotesk", system-ui, sans-serif;
-  --font-serif: "Gloock", Georgia, serif;
+  --font-sans: var(--font-hanken-grotesk);
+  --font-serif: var(--font-gloock);
 
   /* Type scale. Each size carries its usual line height and tracking; `leading-*` and `tracking-*` adjust one use. */
   --text-caps: 12px;

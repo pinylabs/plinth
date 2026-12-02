@@ -1,7 +1,36 @@
 import tailwindcss from "@tailwindcss/vite";
-import { defineConfig } from "astro/config";
+import { defineConfig, fontProviders } from "astro/config";
 
 export default defineConfig({
+	// The fonts are the @fontsource files that the lockfile installs, served from the site itself through Astro's fonts
+	// option: no request to a font service, the first face preloaded, and fallbacks whose metrics match, so text does not move
+	// when a face arrives. Each family keeps its licence, the SIL Open Font License; see the README.
+	fonts: [
+		{
+			provider: fontProviders.local(),
+			name: "Hanken Grotesk",
+			cssVariable: "--font-hanken-grotesk",
+			fallbacks: ["sans-serif"],
+			display: "swap",
+			options: {
+				variants: [
+					{ src: ["@fontsource-variable/hanken-grotesk/files/hanken-grotesk-latin-wght-normal.woff2"], weight: "300 600", style: "normal" },
+				],
+			},
+		},
+		{
+			provider: fontProviders.local(),
+			name: "Gloock",
+			cssVariable: "--font-gloock",
+			fallbacks: ["serif"],
+			display: "swap",
+			options: {
+				variants: [
+					{ src: ["@fontsource/gloock/files/gloock-latin-400-normal.woff2"], weight: 400, style: "normal" },
+				],
+			},
+		},
+	],
 	vite: {
 		plugins: [tailwindcss()],
 	},

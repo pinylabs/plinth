@@ -1,4 +1,5 @@
 ---
+import { Font } from "astro:assets";
 // Every page's frame: the fonts, the header over the pictures, and the footer.
 import SiteFooter from "../components/SiteFooter.astro";
 import SiteHeader from "../components/SiteHeader.astro";
@@ -23,8 +24,8 @@ const fullTitle = title ? `${title} — ${site.name}` : `${site.name} — archit
 		<title>{fullTitle}</title>
 		<meta name="description" content={description} />
 		<link rel="icon" href="/brand/piny-studio-mark.png" type="image/png" />
-		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-		<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300..600&family=Gloock&display=swap" />
+		<Font cssVariable="--font-hanken-grotesk" preload={[{ style: "normal" }]} />
+		<Font cssVariable="--font-gloock" />
 	</head>
 	<body>
 		<SiteHeader name={site.name} />
