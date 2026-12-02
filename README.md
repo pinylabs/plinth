@@ -2,6 +2,12 @@
 
 A template for an architecture studio's website: three full-bleed projects that snap sideways, a quiet index of the work with a picture beside each row, the studio, and a page for each project with its facts, its words and its pictures. It is a static Astro site. Its sample content, a studio of nine architects and its five buildings, is made up, and is marked as sample content in its files.
 
+![Plinth's home page](.piny/preview.webp)
+
+## Demo
+
+Coming: the demo is not live yet. The steps below run the site on your machine.
+
 ## Start it
 
 - **In Piny:** pick it in the Templates tab.
