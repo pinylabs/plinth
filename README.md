@@ -15,6 +15,14 @@ Coming: the demo is not live yet. The steps below run the site on your machine.
 
 It needs Node 22 or later and pnpm. `pnpm build` writes the site to `dist/`, ready for any static host.
 
+## Build and deploy it
+
+```sh
+pnpm build
+```
+
+The build writes a static site into `dist/`. Put that folder on any static host, such as Cloudflare Pages, Netlify, Vercel or GitHub Pages, or on your own web server; `pnpm preview` shows the built site on your computer first. Astro's [deployment guides](https://docs.astro.build/en/guides/deploy/) give the steps for each host.
+
 ## Its words and pictures
 
 They are Astro content collections, so they change without touching the pages:
