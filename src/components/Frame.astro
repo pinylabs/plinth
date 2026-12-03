@@ -1,6 +1,6 @@
 ---
 // A full-bleed picture with its caption in the corner: the home's frames, the work page's band and the 404.
-import { Image } from "astro:assets";
+import { Picture } from "astro:assets";
 import type { Photo } from "../lib/content.ts";
 
 interface Props {
@@ -15,7 +15,7 @@ const { photo, label, href, lazy = false, tag: Tag = "p", class: className } = A
 ---
 
 <figure class:list={["relative flex-none basis-full snap-start overflow-hidden", className]}>
-	<Image
+	<Picture formats={["avif", "webp"]}
 		class="pic settle saturate-75"
 		src={photo.src}
 		widths={[800, 1600, 2400]}

@@ -1,6 +1,6 @@
 ---
 // A project's page: its picture, its title and facts, its words, and its pictures down the page.
-import { Image } from "astro:assets";
+import { Picture } from "astro:assets";
 import { render } from "astro:content";
 import Base from "../../layouts/Base.astro";
 import { credits, getProjects, projectPhotos, type Photo, type Project } from "../../lib/content.ts";
@@ -36,7 +36,7 @@ const facts = [
 
 <Base title={data.title} description={data.intro}>
 	<figure class="hero-pic h-hero min-h-hero-min overflow-hidden max-md:h-hero-sm max-md:min-h-hero-min-sm">
-		<Image class="pic saturate-75" src={data.cover.src} widths={[800, 1600, 2400]} sizes="100vw" priority alt={data.cover.alt} />
+		<Picture formats={["avif", "webp"]} class="pic saturate-75" src={data.cover.src} widths={[800, 1600, 2400]} sizes="100vw" priority alt={data.cover.alt} />
 	</figure>
 
 	<div class="wrap">
@@ -80,7 +80,7 @@ const facts = [
 							{group.pair.map((photo, i) => (
 								<figure class="fade flex flex-col">
 									<div class="min-h-0 flex-1 overflow-hidden">
-										<Image
+										<Picture formats={["avif", "webp"]}
 											class="pic"
 											src={photo.src}
 											widths={i === 0 && group.pair.length > 1 ? [500, 1000] : [800, 1600]}
@@ -96,7 +96,7 @@ const facts = [
 				)}
 				{group.wide && (
 					<figure class="fade mb-30 h-band overflow-hidden max-md:mb-15 max-md:h-band-sm">
-						<Image class="pic" src={group.wide.src} widths={[800, 1600, 2400]} sizes="100vw" alt={group.wide.alt} />
+						<Picture formats={["avif", "webp"]} class="pic" src={group.wide.src} widths={[800, 1600, 2400]} sizes="100vw" alt={group.wide.alt} />
 						{group.wide.caption && <figcaption class="sr-only">{group.wide.caption}</figcaption>}
 					</figure>
 				)}

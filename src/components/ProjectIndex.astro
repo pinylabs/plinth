@@ -1,6 +1,6 @@
 ---
 // The index: a quiet list of the projects; pointing at a row shows its building beside it.
-import { Image } from "astro:assets";
+import { Picture } from "astro:assets";
 import { kindAndSize, type Project } from "../lib/content.ts";
 
 interface Props {
@@ -22,7 +22,7 @@ const { projects } = Astro.props;
 				<span class="max-md:hidden">{kindAndSize(project)}</span>
 				<span class="caps">{project.data.year}</span>
 				<span class="pointer-events-none absolute top-1/2 right-30 z-2 aspect-4/3 w-65 -translate-y-1/2 opacity-0 transition-opacity duration-500 group-hover:opacity-100 max-md:hidden">
-					<Image class="pic" src={project.data.cover.src} widths={[300, 600]} sizes="260px" alt="" />
+					<Picture formats={["avif", "webp"]} class="pic" src={project.data.cover.src} widths={[300, 600]} sizes="260px" alt="" />
 				</span>
 			</a>
 		))

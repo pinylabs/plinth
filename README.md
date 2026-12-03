@@ -30,7 +30,7 @@ They are Astro content collections, so they change without touching the pages:
 - `src/content/projects/`: one Markdown file a project. Its frontmatter holds the number, title, place, type, size, year, client, structure, its cover photo, its first sentence and its gallery; its body is the project's text. A project with `featured: true` is one of the home's three frames; every project is in the index, at `/work/`, and has its own page at `/work/<file name>/`.
 - `src/content/site.json`: the studio's statement, the studio band, the work page's and the missing page's pictures, the address and the footer.
 
-A photo is its file in `src/assets/photos/` (the path is relative to the content file), what it shows, the photographer and the photo's Unsplash page. The pages draw it through Astro's `<Image>`, which writes WebP copies at the widths each place needs when the site is built, and credit the photographer.
+A photo is its file in `src/assets/photos/` (the path is relative to the content file), what it shows, the photographer and the photo's Unsplash page. The pages draw it through Astro's `<Picture>`, which writes AVIF and WebP copies at the widths each place needs when the site is built, so that a browser takes the lighter one it can show, and credit the photographer.
 
 ## Its look
 
