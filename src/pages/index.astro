@@ -75,24 +75,26 @@ const pad = (n: number) => String(n).padStart(2, "0");
 </Base>
 
 <script>
-	// The counter follows the frame the reader has swiped to: its number and its lit dash.
-	const frames = document.querySelector<HTMLElement>("[data-frames]");
-	const count = document.querySelector<HTMLElement>("[data-count]");
-	if (frames && count) {
-		const dashes = [...count.querySelectorAll("i")];
-		const current = count.querySelector<HTMLElement>("[data-current]");
-		let shown = 0;
-		frames.addEventListener(
-			"scroll",
-			() => {
-				const index = Math.round(frames.scrollLeft / frames.clientWidth);
-				if (index === shown || !dashes[index]) return;
-				dashes[shown].classList.replace("bg-tertiary-50", "bg-tertiary-50/50");
-				dashes[index].classList.replace("bg-tertiary-50/50", "bg-tertiary-50");
-				if (current) current.textContent = String(index + 1).padStart(2, "0");
-				shown = index;
-			},
-			{ passive: true },
-		);
-	}
+	// The counter follows the frame the reader has swiped to: its number and its lit dash, on each page that has it.
+	document.addEventListener("astro:page-load", () => {
+		const frames = document.querySelector<HTMLElement>("[data-frames]");
+		const count = document.querySelector<HTMLElement>("[data-count]");
+		if (frames && count) {
+			const dashes = [...count.querySelectorAll("i")];
+			const current = count.querySelector<HTMLElement>("[data-current]");
+			let shown = 0;
+			frames.addEventListener(
+				"scroll",
+				() => {
+					const index = Math.round(frames.scrollLeft / frames.clientWidth);
+					if (index === shown || !dashes[index]) return;
+					dashes[shown].classList.replace("bg-tertiary-50", "bg-tertiary-50/50");
+					dashes[index].classList.replace("bg-tertiary-50/50", "bg-tertiary-50");
+					if (current) current.textContent = String(index + 1).padStart(2, "0");
+					shown = index;
+				},
+				{ passive: true },
+			);
+		}
+	});
 </script>
